@@ -1,70 +1,29 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
-## [1.0.0] - 2025-08-24
+## [2.0.0-rc.1] — Proposed release candidate
 
 ### Added
-- Initial release of macOS Health Check script
-- Comprehensive system overview with load average analysis
-- Intelligent Spotlight indexing detection and progress tracking
-- System process health monitoring with escalating alerts
-- Memory pressure analysis with actionable thresholds
-- Real-time CPU usage analysis with multi-sample accuracy
-- Enhanced problem detection with severity-based recommendations
-- System activity context (Time Machine, software updates, etc.)
-- Color-coded output with emojis for better readability
-- Quick action guide with tailored recommendations
-- Educational explanations for all metrics and recommendations
+- Two-sample CPU utilization; dynamic VM page size; kernel memory pressure; swap.
+- CPU/RSS/CPU-time/elapsed-age rankings, executable counts, UID categories.
+- Optional APFS/SMART/I/O, battery hardware, security, TCP listeners, storage audit and diagnostic filename checks.
+- Time Machine state from `tmutil status`; explicit opt-in software catalog query.
+- Complete private text export, CLI options, strict exit statuses, launcher, fixtures, and platform CI.
 
-### Features
-- **Smart Load Analysis**: Interprets load averages based on CPU core count
-- **Spotlight Intelligence**: Detects and explains indexing processes (mds, mds_stores, mdworker_shared)
-- **System Process Monitoring**: Tracks critical daemons (launchd, logd, WindowServer, etc.)
-- **Memory Usage Analysis**: Identifies memory hogs and provides cleanup guidance
-- **Issue Classification**: Distinguishes between temporary and persistent problems
-- **Timeline Expectations**: Provides completion estimates for ongoing processes
-- **Prevention Guidance**: Warns against harmful interventions during normal operations
+### Changed
+- Read-only default, explicit unknown checks, measured findings and documented heuristics.
+- Preserved root entry point and MIT attribution.
+- Archived five original local scripts and separated inventory from destructive cleanup.
 
-### Technical Details
-- Compatible with macOS 15.6.1+ (tested)
-- Requires Bash shell (standard on macOS)
-- Uses standard macOS command-line tools
-- Requests admin privileges only when necessary
-- 5-second CPU sampling for accuracy
-- Multi-stage analysis pipeline
-- Comprehensive error handling
+### Removed
+- Unused CPU sample, mixed CPU/RAM score, unmeasured Spotlight completion estimates, daemon-instability claims, fixed page size, false healthy fallbacks, routine sudo/deletion advice.
 
-### Output Enhancements
-- Color-coded severity levels (🚨 Critical, ⚠️ Warning, ✅ Normal)
-- Contextual emojis for quick visual scanning
-- Structured sections for different system aspects
-- Actionable recommendations with specific next steps
-- Educational explanations for complex system behavior
+### Validation
+- Parser/CLI fixtures and synthetic report scenarios passed in the authoring environment. macOS runtime/CI and AppleScript compilation pending.
+
+## [1.0.0] — 2025-08-24
+
+Original release: load context, Spotlight and daemon monitoring, memory and CPU reporting, system activity and color-coded recommendations. Original project documentation recorded macOS 15.6.1 testing. This entry summarizes the original changelog; the complete historical wording remains in the existing repository's Git history. Preserve it when merging if desired.
 
 ## [Unreleased]
 
-### Planned Features
-- JSON output format option
-- Historical trend analysis
-- Integration with system monitoring tools
-- Additional disk health checks
-- Network performance analysis
-- Battery health monitoring (for laptops)
-- Temperature monitoring integration
-- Custom threshold configuration
-- Email/notification integration
-- Automated scheduling helpers
-
-### Ideas for Future Versions
-- Web dashboard interface
-- Integration with popular monitoring platforms
-- Mobile app companion
-- Multi-machine fleet monitoring
-- Predictive analytics for system issues
-- Integration with Apple's unified logging system
-- Performance regression detection
-- Automated issue resolution suggestions
+Potential future work: JSON output, report history, application-bundle grouping, process footprint, connectivity/latency checks, temperature measurements where supported, configurable thresholds, monitoring integrations and additional compatibility testing.

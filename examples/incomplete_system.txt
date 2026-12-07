@@ -1,0 +1,130 @@
+SYNTHETIC EXAMPLE — not a measurement from a real Mac.
+macOS Health Check 2.0.0-rc.1
+Generated: 2026-12-07 12:00:00 +0530 (synthetic fixture)
+Read-only observations; not a hardware certification. No sudo, deletion or process termination.
+
+01 System information
+macOS version:
+26.7.3
+Build:
+25EXAMPLE
+Model identifier:
+Mac14,2
+Architecture (current execution):
+arm64
+CPU model:
+Apple M2
+Physical cores:
+8
+Logical cores: 8
+CPU performance levels (0 / 1): 4 / 4 physical cores
+Installed RAM: 16.00 GiB
+Uptime (raw):
+12:00 up 14 days, 2 users, load averages: 2.40 2.10 1.80
+
+02 CPU and system load
+Load averages (1m / 5m / 15m): 2.40 / 2.10 / 1.80
+1m load / logical cores: 30.0% (not CPU utilization)
+Sampling CPU with top (requested interval 3s)...
+[UNKNOWN] Interval CPU sample failed; no CPU utilization estimate substituted
+
+03 Memory and swap
+[UNKNOWN] Kernel memory pressure level unavailable or unrecognized
+Page size: 16384 bytes
+Pages free: 2048.00 MiB
+Pages active: 4096.00 MiB
+Pages inactive: 1024.00 MiB
+Pages speculative: 0.00 MiB
+Pages wired down: 1024.00 MiB
+Pages occupied by compressor: 512.00 MiB
+File-backed pages: 1024.00 MiB
+Swap usage (kernel report):
+total = 2048.00M used = 256.00M free = 1792.00M
+Free pages are not all reclaimable memory; RSS may include shared pages.
+
+04 Storage and SSD
+Filesystem: /
+Capacity: 476.84 GiB | Used: 286.10 GiB | Available: 114.44 GiB | df utilization: 72%
+[OK] Filesystem above configured free-space threshold.
+APFS volumes share capacity; df percentages are not physical SSD occupancy or reclaimable space.
+
+05 Process intelligence
+Parsed processes: 5 (snapshot; processes can change)
+ps CPU is a decaying estimate, not the top interval above. RSS is not footprint.
+Highest estimated CPU:
+  PID 123     UID 501    CPU   46.9% RSS    146.5 MiB age         30s CPUtime      12.00s /Applications/FastScripts Script Runner
+  PID 485     UID 88     CPU   25.5% RSS    195.3 MiB age    1209600s CPUtime   19245.10s /System/Library/WindowServer
+  PID 999     UID 0      CPU    0.2% RSS     97.7 MiB age        180s CPUtime      60.00s /System/Library/mds
+  PID 1210    UID 501    CPU    0.1% RSS   1171.9 MiB age     172800s CPUtime    9022.50s /Applications/Firefox Plugin Container
+  PID 1       UID 0      CPU    0.0% RSS      1.0 MiB age    1209600s CPUtime       1.00s /sbin/launchd
+Largest RSS:
+  PID 1210    UID 501    CPU    0.1% RSS   1171.9 MiB age     172800s CPUtime    9022.50s /Applications/Firefox Plugin Container
+  PID 485     UID 88     CPU   25.5% RSS    195.3 MiB age    1209600s CPUtime   19245.10s /System/Library/WindowServer
+  PID 123     UID 501    CPU   46.9% RSS    146.5 MiB age         30s CPUtime      12.00s /Applications/FastScripts Script Runner
+  PID 999     UID 0      CPU    0.2% RSS     97.7 MiB age        180s CPUtime      60.00s /System/Library/mds
+  PID 1       UID 0      CPU    0.0% RSS      1.0 MiB age    1209600s CPUtime       1.00s /sbin/launchd
+Highest accumulated CPU time:
+  PID 485     UID 88     CPU   25.5% RSS    195.3 MiB age    1209600s CPUtime   19245.10s /System/Library/WindowServer
+  PID 1210    UID 501    CPU    0.1% RSS   1171.9 MiB age     172800s CPUtime    9022.50s /Applications/Firefox Plugin Container
+  PID 999     UID 0      CPU    0.2% RSS     97.7 MiB age        180s CPUtime      60.00s /System/Library/mds
+  PID 123     UID 501    CPU   46.9% RSS    146.5 MiB age         30s CPUtime      12.00s /Applications/FastScripts Script Runner
+  PID 1       UID 0      CPU    0.0% RSS      1.0 MiB age    1209600s CPUtime       1.00s /sbin/launchd
+Longest elapsed process age:
+  PID 1       UID 0      CPU    0.0% RSS      1.0 MiB age    1209600s CPUtime       1.00s /sbin/launchd
+  PID 485     UID 88     CPU   25.5% RSS    195.3 MiB age    1209600s CPUtime   19245.10s /System/Library/WindowServer
+  PID 1210    UID 501    CPU    0.1% RSS   1171.9 MiB age     172800s CPUtime    9022.50s /Applications/Firefox Plugin Container
+  PID 999     UID 0      CPU    0.2% RSS     97.7 MiB age        180s CPUtime      60.00s /System/Library/mds
+  PID 123     UID 501    CPU   46.9% RSS    146.5 MiB age         30s CPUtime      12.00s /Applications/FastScripts Script Runner
+Idle-looking processes (estimated CPU <0.5%, RSS >=512 MiB; not a fault):
+  PID 1210 | 1171.9 MiB | /Applications/Firefox Plugin Container
+Executable instance counts (not application bundle grouping):
+1	/sbin/launchd
+1	/System/Library/mds
+1	/System/Library/WindowServer
+1	/Applications/Firefox Plugin Container
+1	/Applications/FastScripts Script Runner
+Ownership categories (counts only, not system vs application identity):
+  root: 2 | current UID: 2 | other UIDs: 1
+[OK] No zombies in parsed process snapshot.
+
+06 System services and Spotlight
+launchd: PID 1: 0.0% estimated CPU; 
+kernel_task: not observed in snapshot
+logd: not observed in snapshot
+WindowServer: PID 485: 25.5% estimated CPU; 
+loginwindow: not observed in snapshot
+launchservicesd: not observed in snapshot
+runningboardd: not observed in snapshot
+Spotlight-related processes (presence or CPU does not prove rebuild progress):
+  mds PID 999: 0.2%
+Spotlight indexing configuration:
+/:
+ Indexing enabled.
+
+07 Time Machine
+Backup activity: Not running
+
+08 Power and thermal
+Power source and battery charge (if present):
+Now drawing from 'AC Power'
+Thermal notifications (not a temperature sensor):
+No thermal warning level has been recorded
+
+09 Network observations
+Established TCP connections: 1
+Connection count does not measure connectivity, latency or internet speed.
+
+10 Security and software updates
+Security configuration details skipped (use --deep).
+Update catalog skipped (use --updates).
+
+11 Storage hotspots and crash reports
+Folder sizes and crash report names skipped (use --deep).
+
+12 Findings and recommendations
+Critical: 0 | Warnings: 0 | Unknown checks: 2
+Overall: INCOMPLETE — no warnings in completed checks
+  [UNKNOWN] Interval CPU sample failed; no CPU utilization estimate substituted
+  [UNKNOWN] Kernel memory pressure level unavailable or unrecognized
+Skipped optional checks are not included in the counts. Repeat observations before attributing causes.
+Health check complete.

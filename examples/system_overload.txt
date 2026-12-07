@@ -1,103 +1,138 @@
-🖥️  macOS Health Check Report
-Generated: Mon Aug 25 14:22:15 +0530 2025
-=========================================
-📊 System Overview
-macOS: 15.6.1
-Uptime: 5 days
-Load Averages: 18.45 (1m) 16.32 (5m) 14.87 (15m)
-CPU Cores: 8
-🚨 System Load: 230% (OVERLOADED - System struggling)
-   💡 Action: Identify heavy processes, consider restart if persistent
-RAM: 8 GB
-🚨 Memory Pressure: 8% free (CRITICAL)
-   💡 Action: Close apps, restart if needed, check for memory leaks
-Disk: 45Gi free of 460Gi (90% used) 🚨 CRITICAL
-   💡 Action: Free up space immediately, empty trash, clear caches
+SYNTHETIC EXAMPLE — not a measurement from a real Mac.
+macOS Health Check 2.0.0-rc.1
+Generated: 2026-12-07 12:00:00 +0530 (synthetic fixture)
+Read-only observations; not a hardware certification. No sudo, deletion or process termination.
 
-🔥 CPU Usage Analysis (5-second average)
-Sampling processes for better accuracy...
-  PID USER              %CPU %MEM PROCESS
- 8234 sahan            186.4  12.5 /Applications/Adobe Premiere Pro 2024/Adobe Premiere Pro 2024.app/Contents/MacOS/Adobe Premiere Pro 2024
- 9456 sahan             89.2   8.3 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/139.0.7258.129/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)
- 7821 sahan             67.8   6.2 /Applications/Docker.app/Contents/MacOS/Docker Desktop
- 9823 root              45.7   2.1 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
-    1 root              32.4   0.2 /sbin/launchd
-   97 root              28.9   0.3 /usr/libexec/logd
-  170 sahan             24.3   0.4 /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow
-  139 root              18.7   0.2 /System/Library/CoreServices/launchservicesd
- 9234 sahan             15.2   3.4 /Applications/IntelliJ IDEA Ultimate.app/Contents/bin/fsnotifier
-  167 _windowserver     12.8   1.2 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+01 System information
+macOS version:
+26.7.3
+Build:
+25EXAMPLE
+Model identifier:
+Mac14,2
+Architecture (current execution):
+arm64
+CPU model:
+Apple M2
+Physical cores:
+8
+Logical cores: 8
+CPU performance levels (0 / 1): 4 / 4 physical cores
+Installed RAM: 16.00 GiB
+Uptime (raw):
+12:00 up 14 days, 2 users, load averages: 12.28 13.31 11.34
 
-🔍 CPU Analysis:
-🚨 Highest CPU: Adobe Premiere Pro 2024 (186.4%) - EXTREMELY HIGH
-   💡 Action: Investigate this process, may need to quit/restart
+02 CPU and system load
+Load averages (1m / 5m / 15m): 12.28 / 13.31 / 11.34
+1m load / logical cores: 153.5% (not CPU utilization)
+[WARNING] 1m and 5m load exceed logical core count; check workload and repeat the sample.
+Sampling CPU with top (requested interval 3s)...
+CPU busy: 95.0% (user 85.0%, system 10.0%, idle 5.0%)
+[WARNING] CPU was at least 90% busy during one interval; repeat under comparable workload.
+Sampled top processes (per logical CPU; names may be shortened by top):
+PID CPU COMMAND
+123 46.9 FastScripts Script Runner
+485 25.5 WindowServer
 
-🔍 Spotlight Indexing Status
-Active Spotlight processes:
-  ⚡ mds_stores: 45.7% CPU (ACTIVE INDEXING)
-💡 Spotlight is rebuilding index (high CPU is temporary)
-   ⏰ Expected: 30-60 minutes for completion
-   🌡️  System may be warm during this process
-   ❌ Don't interrupt: Let indexing complete naturally
-📍 Spotlight indexing: Enabled
+03 Memory and swap
+[CRITICAL] Kernel memory pressure: critical; save work and reduce memory-intensive activity.
+Page size: 16384 bytes
+Pages free: 2048.00 MiB
+Pages active: 4096.00 MiB
+Pages inactive: 1024.00 MiB
+Pages speculative: 0.00 MiB
+Pages wired down: 1024.00 MiB
+Pages occupied by compressor: 512.00 MiB
+File-backed pages: 1024.00 MiB
+Swap usage (kernel report):
+total = 2048.00M used = 256.00M free = 1792.00M
+Free pages are not all reclaimable memory; RSS may include shared pages.
 
-🔍 System Process Analysis
-Critical system processes status:
-🚨 launchd: 32.4% CPU (CRITICAL - System instability)
-   💡 Action: System restart recommended
-ℹ️  kernel_task: Not running or not found
-🚨 logd: 28.9% CPU (CRITICAL - System instability)
-   💡 Action: System restart recommended
-⚠️  WindowServer: 12.8% CPU (ELEVATED - Monitor closely)
-   💡 Action: Check system logs, consider restart if persistent
-⚠️  loginwindow: 24.3% CPU (ELEVATED - Monitor closely)
-   💡 Action: Check system logs, consider restart if persistent
-⚠️  launchservicesd: 18.7% CPU (ELEVATED - Monitor closely)
-   💡 Action: Check system logs, consider restart if persistent
-✅ runningboardd: 2.1% CPU (NORMAL)
+04 Storage and SSD
+Filesystem: /
+Capacity: 476.84 GiB | Used: 429.15 GiB | Available: 2.86 GiB | df utilization: 99%
+[CRITICAL] Filesystem available space below 5 GiB or df utilization at least 95%; inspect storage and free space safely.
+APFS volumes share capacity; df percentages are not physical SSD occupancy or reclaimable space.
 
-🚨 MULTIPLE SYSTEM ISSUES DETECTED
-💡 Recommended Action: System restart to reset daemons
+05 Process intelligence
+Parsed processes: 5 (snapshot; processes can change)
+ps CPU is a decaying estimate, not the top interval above. RSS is not footprint.
+Highest estimated CPU:
+  PID 123     UID 501    CPU   46.9% RSS    146.5 MiB age         30s CPUtime      12.00s /Applications/FastScripts Script Runner
+  PID 485     UID 88     CPU   25.5% RSS    195.3 MiB age    1209600s CPUtime   19245.10s /System/Library/WindowServer
+  PID 999     UID 0      CPU    0.2% RSS     97.7 MiB age        180s CPUtime      60.00s /System/Library/mds
+  PID 1210    UID 501    CPU    0.1% RSS   1171.9 MiB age     172800s CPUtime    9022.50s /Applications/Firefox Plugin Container
+  PID 1       UID 0      CPU    0.0% RSS      1.0 MiB age    1209600s CPUtime       1.00s /sbin/launchd
+Largest RSS:
+  PID 1210    UID 501    CPU    0.1% RSS   1171.9 MiB age     172800s CPUtime    9022.50s /Applications/Firefox Plugin Container
+  PID 485     UID 88     CPU   25.5% RSS    195.3 MiB age    1209600s CPUtime   19245.10s /System/Library/WindowServer
+  PID 123     UID 501    CPU   46.9% RSS    146.5 MiB age         30s CPUtime      12.00s /Applications/FastScripts Script Runner
+  PID 999     UID 0      CPU    0.2% RSS     97.7 MiB age        180s CPUtime      60.00s /System/Library/mds
+  PID 1       UID 0      CPU    0.0% RSS      1.0 MiB age    1209600s CPUtime       1.00s /sbin/launchd
+Highest accumulated CPU time:
+  PID 485     UID 88     CPU   25.5% RSS    195.3 MiB age    1209600s CPUtime   19245.10s /System/Library/WindowServer
+  PID 1210    UID 501    CPU    0.1% RSS   1171.9 MiB age     172800s CPUtime    9022.50s /Applications/Firefox Plugin Container
+  PID 999     UID 0      CPU    0.2% RSS     97.7 MiB age        180s CPUtime      60.00s /System/Library/mds
+  PID 123     UID 501    CPU   46.9% RSS    146.5 MiB age         30s CPUtime      12.00s /Applications/FastScripts Script Runner
+  PID 1       UID 0      CPU    0.0% RSS      1.0 MiB age    1209600s CPUtime       1.00s /sbin/launchd
+Longest elapsed process age:
+  PID 1       UID 0      CPU    0.0% RSS      1.0 MiB age    1209600s CPUtime       1.00s /sbin/launchd
+  PID 485     UID 88     CPU   25.5% RSS    195.3 MiB age    1209600s CPUtime   19245.10s /System/Library/WindowServer
+  PID 1210    UID 501    CPU    0.1% RSS   1171.9 MiB age     172800s CPUtime    9022.50s /Applications/Firefox Plugin Container
+  PID 999     UID 0      CPU    0.2% RSS     97.7 MiB age        180s CPUtime      60.00s /System/Library/mds
+  PID 123     UID 501    CPU   46.9% RSS    146.5 MiB age         30s CPUtime      12.00s /Applications/FastScripts Script Runner
+Idle-looking processes (estimated CPU <0.5%, RSS >=512 MiB; not a fault):
+  PID 1210 | 1171.9 MiB | /Applications/Firefox Plugin Container
+Executable instance counts (not application bundle grouping):
+1	/sbin/launchd
+1	/System/Library/mds
+1	/System/Library/WindowServer
+1	/Applications/Firefox Plugin Container
+1	/Applications/FastScripts Script Runner
+Ownership categories (counts only, not system vs application identity):
+  root: 2 | current UID: 2 | other UIDs: 1
+[OK] No zombies in parsed process snapshot.
 
-💾 Memory Usage Analysis
-Top memory consumers:
-  8234   sahan       12.5%   1024 MB /Applications/Adobe Premiere Pro 2024/Adobe Premiere Pro 2024.app/Contents/MacOS/Adobe Premiere Pro 2024
-  9456   sahan        8.3%    680 MB /Applications/Google
-  7821   sahan        6.2%    508 MB /Applications/Docker.app/Contents/MacOS/Docker Desktop
-  9234   sahan        3.4%    279 MB /Applications/IntelliJ IDEA Ultimate.app/Contents/bin/fsnotifier
-  9823   root         2.1%    172 MB /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+06 System services and Spotlight
+launchd: PID 1: 0.0% estimated CPU; 
+kernel_task: not observed in snapshot
+logd: not observed in snapshot
+WindowServer: PID 485: 25.5% estimated CPU; 
+loginwindow: not observed in snapshot
+launchservicesd: not observed in snapshot
+runningboardd: not observed in snapshot
+Spotlight-related processes (presence or CPU does not prove rebuild progress):
+  mds PID 999: 0.2%
+Spotlight indexing configuration:
+/:
+ Indexing enabled.
 
-🐘 Processes using >1GB RAM:
-  PID 8234: 1024MB - /Applications/Adobe Premiere Pro 2024/Adobe Premiere Pro 2024.app/Contents/MacOS/Adobe Premiere Pro 2024
-💡 Action: Check if these memory levels are normal for these apps
+07 Time Machine
+Backup activity: Not running
 
-🚨 System Issues Detection
-🔥 High CPU processes (>50%):
-  PID 8234 (sahan): 186.4% - /Applications/Adobe Premiere Pro 2024/Adobe Premiere Pro 2024.app/Contents/MacOS/Adobe Premiere Pro 2024
-  PID 9456 (sahan): 89.2% - /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/139.0.7258.129/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)
-  PID 7821 (sahan): 67.8% - /Applications/Docker.app/Contents/MacOS/Docker Desktop
-💡 Action: Identify what these processes are doing, quit if necessary
+08 Power and thermal
+Power source and battery charge (if present):
+Now drawing from 'AC Power'
+Thermal notifications (not a temperature sensor):
+No thermal warning level has been recorded
 
-📊 Apps with many processes (>15):
-  Google Chrome Helper: 24 processes
-  Docker: 18 processes
-💡 Info: May be normal for some apps, but monitor for issues
+09 Network observations
+Established TCP connections: 1
+Connection count does not measure connectivity, latency or internet speed.
 
-⚠️  3 issue(s) detected - review recommendations above
+10 Security and software updates
+Security configuration details skipped (use --deep).
+Update catalog skipped (use --updates).
 
-📈 System Activity Context
-📍 Spotlight: Active (may cause temporary high CPU/disk usage)
-💾 Time Machine: Running (may affect performance temporarily)
-🔄 Software updates: 2 available
-   💡 Tip: Install updates during low-usage periods
+11 Storage hotspots and crash reports
+Folder sizes and crash report names skipped (use --deep).
 
-💡 Quick Action Guide
-Based on current system status:
-🚨 URGENT: System overloaded
-   1. Close unnecessary applications immediately
-   2. Check Activity Monitor for resource hogs
-   3. Consider restart if issues persist
-
-✅ Health check complete.
-💡 Pro tip: Run 'sudo dmesg | tail -20' to check recent system messages
-💡 For detailed logs: Console.app or 'log show --last 1h --info'
+12 Findings and recommendations
+Critical: 2 | Warnings: 2 | Unknown checks: 0
+Overall: CRITICAL findings
+  [WARNING] 1m and 5m load exceed logical core count; check workload and repeat the sample.
+  [WARNING] CPU was at least 90% busy during one interval; repeat under comparable workload.
+  [CRITICAL] Kernel memory pressure: critical; save work and reduce memory-intensive activity.
+  [CRITICAL] Filesystem available space below 5 GiB or df utilization at least 95%; inspect storage and free space safely.
+Skipped optional checks are not included in the counts. Repeat observations before attributing causes.
+Health check complete.
